@@ -15,6 +15,15 @@ app.get('/api/fun-fact', async (req, res) => {
         language: 'en',
       },
     });
+
+    res.json({
+      fact: response.data.text,
+    });
+  } catch (error) {
+    console.error('Error fetching fun fact:', error);
+    res.status(500).json({ error: 'Failed to fetch fun fact' });
+  }
+});
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
